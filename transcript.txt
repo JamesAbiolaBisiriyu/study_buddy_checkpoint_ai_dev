@@ -1,0 +1,84 @@
+# Study Buddy - Sample Terminal Transcript
+
+Below is a realistic multi-turn session showing the assistant remembering
+context across connected questions. The conversation ends with `quit`.
+
+> Note: this is a **sample** transcript for demonstration purposes. Actual
+> replies will vary depending on the model and API key you use.
+
+```text
+C:\Users\paws0\Desktop\aiDevBootProj\Study_Buddy> python study_buddy.py
+============================================================
+Study Buddy - your friendly CLI study assistant
+Provider: OpenRouter | Model: meta-llama/llama-3.1-8b-instruct:free
+Type 'quit' or 'exit' to end the session.
+============================================================
+
+You: What is the Pythagorean theorem?
+
+Study Buddy: The Pythagorean theorem is a rule for right-angled triangles.
+It says that if you square the two shorter sides (a and b) and add them
+together, you get the square of the longest side (the hypotenuse, c):
+
+    a² + b² = c²
+
+Think of it as a way to find one side of a right triangle when you know
+the other two. Would you like to see an example with actual numbers?
+
+You: Yes, please show me an example with sides 3 and 4.
+
+Study Buddy: Great! If the two shorter sides are a = 3 and b = 4:
+
+    3² + 4² = c²
+    9 + 16 = c²
+    25 = c²
+
+Taking the square root of 25 gives c = 5. So the hypotenuse is 5 units
+long. This is the classic "3-4-5" right triangle.
+
+Does that make sense, or would you like to try one on your own?
+
+You: How would I find a shorter side if I know the hypotenuse instead?
+
+Study Buddy: Good question! You just rearrange the same formula.
+If you know the hypotenuse c and one shorter side, say b, and you want
+to find a:
+
+    a² = c² - b²
+
+So you subtract the square of the known side from the square of the
+hypotenuse, then take the square root.
+
+For example, if c = 5 and b = 4:
+
+    a² = 5² - 4² = 25 - 16 = 9
+    a = √9 = 3
+
+Since we already talked about the 3-4-5 triangle above, this should
+look familiar! Want to try finding a missing side yourself?
+
+You: quit
+Study Buddy: Goodbye! Happy studying.
+Session ended.
+```
+
+## How this proves conversation memory
+
+Notice that the assistant's last answer refers back to "the 3-4-5 triangle
+above" - it only knows about that triangle because the full `messages`
+history (system + all previous user and assistant turns) is sent with every
+API call. That is multi-turn conversation memory in action.
+
+## Capturing your own live transcript
+
+To save a real run of the assistant to a file:
+
+```bash
+# macOS / Linux
+python study_buddy.py | tee transcript_live.txt
+
+# Windows PowerShell
+python study_buddy.py | Tee-Object -FilePath transcript_live.txt
+```
+
+Then interact normally and end the session by typing `quit` or `exit`.
